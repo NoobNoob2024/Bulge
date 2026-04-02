@@ -1,0 +1,25 @@
+{
+  "summary": "Final operational closeout after the Tanther migration.",
+  "requiredArtifacts": [
+    "dist/build-layout.json",
+    "dist/build-info.json",
+    "dist/optional-pack-catalog.json",
+    "dist/plugin-sdk/root-alias.cjs"
+  ],
+  "requiredSuites": [
+    "test/suites/final-migration.json",
+    "test/suites/gateway-bind-required.json",
+    "test/suites/operational-closeout.json"
+  ],
+  "requiredChecks": [
+    "src/source-layout.json",
+    "src/gnu-interact/shell-boundaries.json",
+    "src/core/security-trust.json",
+    "src/final-closeout.json"
+  ],
+  "requiredDocs": [
+    "docs/help/testing.md",
+    "docs/concepts/final-closeout.md",
+    "docs/concepts/operational-closeout.md"
+  ]
+}

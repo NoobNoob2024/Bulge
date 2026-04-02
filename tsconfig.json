@@ -1,0 +1,53 @@
+{
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "allowSyntheticDefaultImports": true,
+    "declaration": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "forceConsistentCasingInFileNames": true,
+    "lib": ["DOM", "DOM.Iterable", "ES2023", "ScriptHost"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": true,
+    "noEmitOnError": true,
+    "outDir": "dist",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2023",
+    "useDefineForClassFields": false,
+    "paths": {
+      "bulge/plugin-sdk": ["./src/plugin-sdk/index.ts"],
+      "bulge/plugin-sdk/*": ["./src/plugin-sdk/*.ts"],
+      "bulge/plugin-sdk/account-id": ["./src/plugin-sdk/account-id.ts"]
+    }
+  },
+  "include": ["src/**/*", "ui/**/*"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/plugin-sdk/bluebubbles.ts",
+    "src/plugin-sdk/feishu.ts",
+    "src/plugin-sdk/googlechat.ts",
+    "src/plugin-sdk/line.ts",
+    "src/plugin-sdk/matrix.ts",
+    "src/plugin-sdk/mattermost.ts",
+    "src/plugin-sdk/memory-lancedb.ts",
+    "src/plugin-sdk/msteams.ts",
+    "src/plugin-sdk/nextcloud-talk.ts",
+    "src/plugin-sdk/nostr.ts",
+    "src/plugin-sdk/synology-chat.ts",
+    "src/plugin-sdk/tlon.ts",
+    "src/plugin-sdk/zalo.ts",
+    "src/plugin-sdk/zalouser.ts",
+    "src/acp/persistent-bindings.test.ts",
+    "src/auto-reply/reply/commands-acp/context.test.ts",
+    "src/auto-reply/reply/route-reply.test.ts",
+    "src/channels/plugins/contracts/group-policy.contract.test.ts",
+    "src/channels/plugins/contracts/outbound-payload.contract.test.ts",
+    "src/channels/plugins/contracts/session-binding.contract.test.ts",
+    "src/channels/plugins/message-capability-matrix.test.ts",
+    "src/security/dm-policy-channel-smoke.test.ts"
+  ]
+}

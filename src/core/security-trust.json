@@ -1,0 +1,24 @@
+{
+  "summary": "Canonical security, trust, and gateway authorization boundaries after the migration.",
+  "coreSecurityContracts": [
+    "src/core/security/method-scopes.ts",
+    "src/core/security/role-policy.ts"
+  ],
+  "retiredGatewayAuthzFiles": [
+    "src/gateway/method-scopes.ts",
+    "src/gateway/role-policy.ts"
+  ],
+  "trustAnchors": [
+    "src/plugins/config-state.ts",
+    "src/plugins/lifecycle.ts",
+    "src/function/resources/plugin-status.ts",
+    "src/gateway/auth.ts",
+    "src/gateway/auth-policy.ts",
+    "src/gateway/server-runtime-config.ts"
+  ],
+  "capabilityAnchors": [
+    "src/gateway/server-methods.ts",
+    "src/gateway/server/plugins-http.ts",
+    "src/agents/tools/gateway.ts"
+  ]
+}

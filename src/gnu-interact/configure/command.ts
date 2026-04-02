@@ -1,0 +1,40 @@
+import type { WizardSection } from "../../function/configure/sections.js";
+import {
+  CONFIGURE_WIZARD_SECTIONS,
+  parseConfigureWizardSections,
+} from "../../function/configure/sections.js";
+import type { RuntimeEnv } from "../../runtime.js";
+import { defaultRuntime } from "../../runtime.js";
+import { runConfigureWizard } from "./wizard.js";
+
+export async function configureCommand(runtime: RuntimeEnv = defaultRuntime) {
+  await runConfigureWizard({ command: "configure" }, runtime);
+}
+
+export async function configureCommandWithSections(
+  sections: WizardSection[],
+  runtime: RuntimeEnv = defaultRuntime,
+) {
+  await runConfigureWizard({ command: "configure", sections }, runtime);
+}
+
+export async function configureCommandFromSectionsArg(
+  rawSections: unknown,
+  runtime: RuntimeEnv = defaultRuntime,
+): Promise<void> {
+  const { sections, invalid } = parseConfigureWizardSections(rawSections);
+  if (sections.length === 0) {
+    await configureCommand(runtime);
+    return;
+  }
+
+  if (invalid.length > 0) {
+    runtime.error(
+      `Invalid --section: ${invalid.join(", ")}. Expected one of: ${CONFIGURE_WIZARD_SECTIONS.join(", ")}.`,
+    );
+    runtime.exit(1);
+    return;
+  }
+
+  await configureCommandWithSections(sections as never, runtime);
+}

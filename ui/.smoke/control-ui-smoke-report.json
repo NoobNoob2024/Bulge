@@ -1,0 +1,1675 @@
+{
+  "startedAt": "2026-03-25T08:44:50.542Z",
+  "controlUiUrl": "http://127.0.0.1:5173/chat",
+  "headless": true,
+  "steps": [
+    {
+      "name": "open control-ui",
+      "status": "passed",
+      "detail": "http://127.0.0.1:5173/chat",
+      "at": "2026-03-25T08:44:51.947Z"
+    },
+    {
+      "name": "chat tab inventory",
+      "status": "passed",
+      "detail": "chat controls: 31",
+      "at": "2026-03-25T08:44:52.441Z"
+    },
+    {
+      "name": "chat safe controls",
+      "status": "passed",
+      "detail": "clicked chat refresh and new session",
+      "at": "2026-03-25T08:44:52.707Z"
+    },
+    {
+      "name": "model switch and send",
+      "status": "passed",
+      "detail": "verified models: gemini-3.1-pro-preview via ui-meta, gemini-3-pro-preview via ui-meta",
+      "at": "2026-03-25T08:45:32.155Z"
+    },
+    {
+      "name": "usage tab smoke",
+      "status": "passed",
+      "detail": "clicked usage refresh controls",
+      "at": "2026-03-25T08:45:33.391Z"
+    },
+    {
+      "name": "connect tab smoke",
+      "status": "passed",
+      "detail": "clicked connect safe controls",
+      "at": "2026-03-25T08:45:38.654Z"
+    },
+    {
+      "name": "connector tab smoke",
+      "status": "passed",
+      "detail": "clicked connector refresh controls",
+      "at": "2026-03-25T08:45:41.065Z"
+    },
+    {
+      "name": "summary",
+      "status": "passed",
+      "detail": "tested models: gemini-3.1-pro-preview, gemini-3-pro-preview",
+      "at": "2026-03-25T08:45:41.994Z"
+    }
+  ],
+  "tabs": {
+    "chat": {
+      "controls": [
+        {
+          "tag": "button",
+          "text": "Search ⌘K",
+          "title": "Search or jump to… (⌘K)",
+          "aria": "Open command palette",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "System",
+          "aria": "Color mode: System",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Light",
+          "aria": "Color mode: Light",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Dark",
+          "aria": "Color mode: Dark",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Collapse sidebar",
+          "aria": "Collapse sidebar",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "nav.workspace",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Chat",
+          "title": "Chat",
+          "aria": "",
+          "testId": "nav-tab-chat",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Usage",
+          "title": "Usage",
+          "aria": "",
+          "testId": "nav-tab-usage",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Connect",
+          "title": "Connect",
+          "aria": "",
+          "testId": "nav-tab-connect",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Connector",
+          "title": "Connector",
+          "aria": "",
+          "testId": "nav-tab-connector",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Docs",
+          "title": "Docs (opens in new tab)",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "select",
+          "text": "anthropic.claude-3-haiku-20240307-v1:0 · amazon-bedrock anthropic.claude-3-5-haiku-20241022-v1:0 · amazon-bedrock anthropic.claude-haiku-4-5-20251001-v1:0 · amazon-bedrock eu.anthropic.claude-haiku-4-5-20251001-v1:0 · amazon-bedrock global.anthropic.claude-haiku-4-5-20251001-v1:0 · amazon-bedrock us.anthropic.claude-haiku-4-5-20251001-v1:0 · amazon-bedrock anthropic.claude-opus-4-20250514-v1:0 · amazon-bedrock us.anthropic.claude-opus-4-20250514-v1:0 · amazon-bedrock anthropic.claude-opus-4-1-20250805-v1:0 · amazon-bedrock us.anthropic.claude-opus-4-1-20250805-v1:0 · amazon-bedrock anthropic.claude-opus-4-5-20251101-v1:0 · amazon-bedrock eu.anthropic.claude-opus-4-5-20251101-v1:0 · amazon-bedrock global.anthropic.claude-opus-4-5-20251101-v1:0 · amazon-bedrock us.anthropic.claude-opus-4-5-20251101-v1:0 · amazon-bedrock anthropic.claude-opus-4-6-v1 · amazon-bedrock eu.anthropic.claude-opus-4-6-v1 · amazon-bedrock global.anthropic.claude-opus-4-6-v1 · amazon-bedrock us.anthropic.claude-opus-4-6-v1 · amazon-bedrock anthropic.claude-3-5-sonnet-20240620-v1:0 · amazon-bedrock anthropic.claude-3-5-sonnet-20241022-v2:0 · amazon-bedrock anthropic.claude-3-7-sonnet-20250219-v1:0 · amazon-bedrock anthropic.claude-sonnet-4-20250514-v1:0 · amazon-bedrock eu.anthropic.claude-sonnet-4-20250514-v1:0 · amazon-bedrock global.anthropic.claude-sonnet-4-20250514-v1:0 · amazon-bedrock us.anthropic.claude-sonnet-4-20250514-v1:0 · amazon-bedrock anthropic.claude-sonnet-4-5-20250929-v1:0 · amazon-bedrock eu.anthropic.claude-sonnet-4-5-20250929-v1:0 · amazon-bedrock global.anthropic.claude-sonnet-4-5-20250929-v1:0 · amazon-bedrock us.anthropic.claude-sonnet-4-5-20250929-v1:0 · amazon-bedrock anthropic.claude-sonnet-4-6 · amazon-bedrock eu.anthropic.claude-sonnet-4-6 · amazon-bedrock global.anthropic.claude-sonnet-4-6 · amazon-bedrock us.anthropic.claude-sonnet-4-6 · amazon-bedrock deepseek.r1-v1:0 · amazon-bedrock deepseek.v3-v1:0 · amazon-bedrock deepseek.v3.2 · amazon-bedrock mistral.devstral-2-123b · amazon-bedrock google.gemma-3-4b-it · amazon-bedrock zai.glm-4.7 · amazon-bedrock zai.glm-4.7-flash · amazon-bedrock google.gemma-3-27b-it · amazon-bedrock openai.gpt-oss-safeguard-120b · amazon-bedrock openai.gpt-oss-safeguard-20b · amazon-bedrock openai.gpt-oss-120b-1:0 · amazon-bedrock openai.gpt-oss-20b-1:0 · amazon-bedrock moonshot.kimi-k2-thinking · amazon-bedrock moonshotai.kimi-k2.5 · amazon-bedrock meta.llama3-1-405b-instruct-v1:0 · amazon-bedrock meta.llama3-1-70b-instruct-v1:0 · amazon-bedrock meta.llama3-1-8b-instruct-v1:0 · amazon-bedrock meta.llama3-2-11b-instruct-v1:0 · amazon-bedrock meta.llama3-2-1b-instruct-v1:0 · amazon-bedrock meta.llama3-2-3b-instruct-v1:0 · amazon-bedrock meta.llama3-2-90b-instruct-v1:0 · amazon-bedrock meta.llama3-3-70b-instruct-v1:0 · amazon-bedrock meta.llama4-maverick-17b-instruct-v1:0 · amazon-bedrock meta.llama4-scout-17b-instruct-v1:0 · amazon-bedrock mistral.magistral-small-2509 · amazon-bedrock minimax.minimax-m2 · amazon-bedrock minimax.minimax-m2.1 · amazon-bedrock mistral.ministral-3-14b-instruct · amazon-bedrock mistral.ministral-3-3b-instruct · amazon-bedrock mistral.ministral-3-8b-instruct · amazon-bedrock mistral.mistral-large-3-675b-instruct · amazon-bedrock amazon.nova-2-lite-v1:0 · amazon-bedrock amazon.nova-lite-v1:0 · amazon-bedrock amazon.nova-micro-v1:0 · amazon-bedrock amazon.nova-premier-v1:0 · amazon-bedrock amazon.nova-pro-v1:0 · amazon-bedrock nvidia.nemotron-nano-12b-v2 · amazon-bedrock nvidia.nemotron-nano-3-30b · amazon-bedrock nvidia.nemotron-nano-9b-v2 · amazon-bedrock writer.palmyra-x4-v1:0 · amazon-bedrock writer.palmyra-x5-v1:0 · amazon-bedrock mistral.pixtral-large-2502-v1:0 · amazon-bedrock qwen.qwen3-next-80b-a3b · amazon-bedrock qwen.qwen3-vl-235b-a22b · amazon-bedrock qwen.qwen3-235b-a22b-2507-v1:0 · amazon-bedrock qwen.qwen3-32b-v1:0 · amazon-bedrock qwen.qwen3-coder-30b-a3b-v1:0 · amazon-bedrock qwen.qwen3-coder-480b-a35b-v1:0 · amazon-bedrock mistral.voxtral-mini-3b-2507 · amazon-bedrock mistral.voxtral-small-24b-2507 · amazon-bedrock gemini-1.5-flash · google gemini-1.5-flash-8b · google gemini-1.5-pro · google gemini-2.0-flash · google gemini-2.0-flash-lite · google gemini-2.5-flash · google gemini-2.5-flash-lite · google gemini-2.5-flash-lite-preview-06-17 · google gemini-2.5-flash-lite-preview-09-2025 · google gemini-2.5-flash-preview-04-17 · google gemini-2.5-flash-preview-05-20 · google gemini-2.5-flash-preview-09-2025 · google gemini-2.5-pro · google gemini-2.5-pro-preview-05-06 · google gemini-2.5-pro-preview-06-05 · google gemini-3-flash-preview · google gemini-3-pro-preview · google gemini-3.1-flash-lite-preview · google gemini-3.1-pro-preview · google gemini-3.1-pro-preview-customtools · google gemini-flash-latest · google gemini-flash-lite-latest · google gemini-live-2.5-flash · google gemini-live-2.5-flash-preview-native-audio · google claude-opus-4-5-thinking · google-antigravity claude-opus-4-6-thinking · google-antigravity claude-sonnet-4-5 · google-antigravity claude-sonnet-4-5-thinking · google-antigravity claude-sonnet-4-6 · google-antigravity gemini-3-flash · google-antigravity gemini-3.1-pro-high · google-antigravity gemini-3.1-pro-low · google-antigravity gpt-oss-120b-medium · google-antigravity gemini-2.0-flash · google-gemini-cli gemini-2.5-flash · google-gemini-cli gemini-2.5-pro · google-gemini-cli gemini-3-flash-preview · google-gemini-cli gemini-3-pro-preview · google-gemini-cli gemini-3.1-pro-preview · google-gemini-cli gemini-1.5-flash · google-vertex gemini-1.5-flash-8b · google-vertex gemini-1.5-pro · google-vertex gemini-2.0-flash · google-vertex gemini-2.0-flash-lite · google-vertex gemini-2.5-flash · google-vertex gemini-2.5-flash-lite · google-vertex gemini-2.5-flash-lite-preview-09-2025 · google-vertex gemini-2.5-pro · google-vertex gemini-3-flash-preview · google-vertex gemini-3-pro-preview · google-vertex gemini-3.1-pro-preview · google-vertex 使用預設模型",
+          "title": "",
+          "aria": "Chat model",
+          "testId": "chat-model-select",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Refresh chat data",
+          "aria": "",
+          "testId": "chat-refresh-button",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Toggle focus mode (hide sidebar + page header)",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Delete",
+          "aria": "Delete message",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Copy as markdown",
+          "aria": "Copy as markdown",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Read aloud",
+          "aria": "Read aloud",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Delete",
+          "aria": "Delete message",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Delete",
+          "aria": "Delete message",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Copy as markdown",
+          "aria": "Copy as markdown",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Read aloud",
+          "aria": "Read aloud",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Delete",
+          "aria": "Delete message",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Delete",
+          "aria": "Delete message",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Read aloud",
+          "aria": "Read aloud",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Delete",
+          "aria": "Delete message",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "textarea",
+          "text": "",
+          "title": "",
+          "aria": "",
+          "testId": "chat-composer-input",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Attach file",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Voice input",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "New session",
+          "aria": "New session",
+          "testId": "chat-new-session-button",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Export",
+          "aria": "",
+          "testId": "chat-export-button",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Send",
+          "aria": "",
+          "testId": "chat-send-button",
+          "visible": true,
+          "disabled": false
+        }
+      ]
+    },
+    "usage": {
+      "controls": [
+        {
+          "tag": "button",
+          "text": "Search ⌘K",
+          "title": "Search or jump to… (⌘K)",
+          "aria": "Open command palette",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "System",
+          "aria": "Color mode: System",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Light",
+          "aria": "Color mode: Light",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Dark",
+          "aria": "Color mode: Dark",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Collapse sidebar",
+          "aria": "Collapse sidebar",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "nav.workspace",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Chat",
+          "title": "Chat",
+          "aria": "",
+          "testId": "nav-tab-chat",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Usage",
+          "title": "Usage",
+          "aria": "",
+          "testId": "nav-tab-usage",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Connect",
+          "title": "Connect",
+          "aria": "",
+          "testId": "nav-tab-connect",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Connector",
+          "title": "Connector",
+          "aria": "",
+          "testId": "nav-tab-connector",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Docs",
+          "title": "Docs (opens in new tab)",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Reload",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "summary",
+          "text": "Google API key · added",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "input",
+          "text": "",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Save key",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "summary",
+          "text": "Openai API key · added",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "input",
+          "text": "",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Save key",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "select",
+          "text": "AnthropicOpenRouterxAIGroqDeepSeekMistralMoonshotKimiAzure OpenAIOllamaVercel GatewayTogetherFireworks",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "input",
+          "text": "",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Add provider key",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": true
+        },
+        {
+          "tag": "button",
+          "text": "Refresh usage",
+          "title": "",
+          "aria": "",
+          "testId": "usage-refresh-button",
+          "visible": true,
+          "disabled": false
+        }
+      ]
+    },
+    "connect": {
+      "controls": [
+        {
+          "tag": "button",
+          "text": "Search ⌘K",
+          "title": "Search or jump to… (⌘K)",
+          "aria": "Open command palette",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "System",
+          "aria": "Color mode: System",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Light",
+          "aria": "Color mode: Light",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Dark",
+          "aria": "Color mode: Dark",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Collapse sidebar",
+          "aria": "Collapse sidebar",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "nav.workspace",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Chat",
+          "title": "Chat",
+          "aria": "",
+          "testId": "nav-tab-chat",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Usage",
+          "title": "Usage",
+          "aria": "",
+          "testId": "nav-tab-usage",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Connect",
+          "title": "Connect",
+          "aria": "",
+          "testId": "nav-tab-connect",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Connector",
+          "title": "Connector",
+          "aria": "",
+          "testId": "nav-tab-connector",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Docs",
+          "title": "Docs (opens in new tab)",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Devices",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Nodes",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Channels",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Refresh",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Refresh",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Refresh",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        }
+      ]
+    },
+    "connector": {
+      "controls": [
+        {
+          "tag": "button",
+          "text": "Search ⌘K",
+          "title": "Search or jump to… (⌘K)",
+          "aria": "Open command palette",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "System",
+          "aria": "Color mode: System",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Light",
+          "aria": "Color mode: Light",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Dark",
+          "aria": "Color mode: Dark",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "title": "Collapse sidebar",
+          "aria": "Collapse sidebar",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "nav.workspace",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Chat",
+          "title": "Chat",
+          "aria": "",
+          "testId": "nav-tab-chat",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Usage",
+          "title": "Usage",
+          "aria": "",
+          "testId": "nav-tab-usage",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Connect",
+          "title": "Connect",
+          "aria": "",
+          "testId": "nav-tab-connect",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Connector",
+          "title": "Connector",
+          "aria": "",
+          "testId": "nav-tab-connector",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "a",
+          "text": "Docs",
+          "title": "Docs (opens in new tab)",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Refreshing…",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": true
+        },
+        {
+          "tag": "button",
+          "text": "Refresh",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "input",
+          "text": "",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "summary",
+          "text": "Built-in Skills 52",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install 1Password CLI (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install blogwatcher (go)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install blucli (go)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install camsnap (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install clawhub (npm)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install eightctl (go)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "input",
+          "text": "",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Save key",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install gifgrep (go)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install GitHub CLI (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install gog (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install goplaces (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "input",
+          "text": "",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Save key",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install Himalaya (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install mcporter (npm)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install uv (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "input",
+          "text": "",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Save key",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install nano-pdf (uv)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "input",
+          "text": "",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Save key",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install obsidian-cli (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "input",
+          "text": "",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Save key",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install OpenAI Whisper (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "input",
+          "text": "",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Save key",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install OpenHue CLI (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install @steipete/oracle (npm)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install ordercli (go)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install sag (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "input",
+          "text": "",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Save key",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install songsee (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install sonoscli (go)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install summarize (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install ffmpeg (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install wacli (go)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Disable",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "text": "Install xurl (brew)",
+          "title": "",
+          "aria": "",
+          "testId": "",
+          "visible": true,
+          "disabled": false
+        }
+      ]
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "skippedControls": [
+    "chat export button was not auto-clicked because download assertions vary by browser/session",
+    "connect approve/reject buttons were skipped because they mutate trust state",
+    "connector install/save key buttons were skipped because they mutate runtime or credentials"
+  ],
+  "finishedAt": "2026-03-25T08:45:41.994Z"
+}

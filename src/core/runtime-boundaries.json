@@ -1,0 +1,26 @@
+{
+  "summary": "Canonical runtime and adapter boundaries after the Tanther migration.",
+  "coreTantherContracts": [
+    "src/core/tanther/tanther-exec-authority.ts",
+    "src/core/tanther/tanther-exec-policy.ts",
+    "src/core/tanther/tanther-bulge-contracts.ts"
+  ],
+  "gnuAutoRuntimeRoots": [
+    "src/node-host",
+    "src/process",
+    "src/daemon"
+  ],
+  "retiredInfraAuthorityFiles": [
+    "src/infra/tanther-exec-authority.ts",
+    "src/infra/tanther-exec-policy.ts",
+    "src/infra/tanther-bulge-contracts.ts"
+  ],
+  "failClosedAnchors": [
+    "src/infra/net/fetch-guard.ts",
+    "src/infra/net/ssrf.ts",
+    "src/infra/fs-safe.ts",
+    "src/infra/runtime-guard.ts",
+    "src/infra/host-env-security.ts",
+    "src/infra/exec-denied-surface.ts"
+  ]
+}

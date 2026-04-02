@@ -1,0 +1,12 @@
+{
+  "name": "@bulge/minimax-provider",
+  "version": "2026.3.14",
+  "private": true,
+  "description": "Bulge MiniMax provider and OAuth plugin",
+  "type": "module",
+  "bulge": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

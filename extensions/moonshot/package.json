@@ -1,0 +1,12 @@
+{
+  "name": "@bulge/moonshot-provider",
+  "version": "2026.3.14",
+  "private": true,
+  "description": "Bulge Moonshot provider plugin",
+  "type": "module",
+  "bulge": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

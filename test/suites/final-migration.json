@@ -1,0 +1,35 @@
+{
+  "name": "final-migration",
+  "description": "Stable regression sweep for the migrated A-G mainlines.",
+  "steps": [
+    {
+      "cwd": ".",
+      "files": [
+        "src/gateway/server-methods/chat.directive-tags.test.ts",
+        "src/gateway/server-methods/chat.abort-authorization.test.ts",
+        "src/gateway/server-methods/chat.abort-persistence.test.ts",
+        "src/function/surfaces/sessions-usage.test.ts",
+        "src/gateway/server-methods/usage.test.ts",
+        "src/gnu-interact/configure/wizard.test.ts",
+        "src/gateway/server-methods/nodes.invoke-wake.test.ts",
+        "src/gateway/server-methods/nodes-pending.test.ts",
+        "src/gateway/server-methods/nodes.canvas-capability-refresh.test.ts",
+        "src/function/surfaces/devices-surface.test.ts",
+        "test/release-check.test.ts",
+        "test/repo-layout.test.ts",
+        "test/runtime-postbuild-layout.test.ts"
+      ]
+    },
+    {
+      "cwd": "ui",
+      "files": [
+        "src/ui/navigation.test.ts",
+        "src/ui/app-settings.test.ts",
+        "src/ui/views/chat.test.ts",
+        "src/ui/controllers/connector-catalog.test.ts",
+        "src/ui/controllers/config.test.ts",
+        "src/ui/gateway-connection.node.test.ts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "summary": "Cross-cutting support that must live under src/core instead of floating as top-level historical roots.",
+  "physicalRoots": [
+    "src/core/shared",
+    "src/core/routing",
+    "src/core/types"
+  ],
+  "retiredTopLevelRoots": [
+    "src/shared",
+    "src/routing",
+    "src/types"
+  ],
+  "crossCuttingContracts": [
+    "shared value helpers and schemas",
+    "routing identities and session-key truth",
+    "ambient type shims and declarations"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@bulge/xiaomi-provider",
+  "version": "2026.3.14",
+  "private": true,
+  "description": "OpenClaw Xiaomi provider plugin",
+  "type": "module",
+  "bulge": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

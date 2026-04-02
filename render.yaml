@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: bulge
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: SETUP_PASSWORD
+        sync: false
+      - key: BULGE_STATE_DIR
+        value: /data/.bulge
+      - key: BULGE_WORKSPACE_DIR
+        value: /data/workspace
+      - key: BULGE_GATEWAY_TOKEN
+        generateValue: true
+    disk:
+      name: bulge-data
+      mountPath: /data
+      sizeGB: 1

@@ -1,0 +1,79 @@
+{
+  "canonicalRoots": {
+    "core": {
+      "description": "Kernel-owned invariants, shared state contracts, security, routing, and cross-cutting support."
+    },
+    "function": {
+      "description": "Canonical product/domain interfaces and shaped resource/surface contracts."
+    },
+    "expansion": {
+      "description": "Extension ecosystem, installable resources, providers, channels, and plugin-facing manifests."
+    },
+    "gnu-auto": {
+      "description": "Automation/runtime execution, daemons, hooks, supervisors, and unattended workflows."
+    },
+    "gnu-interact": {
+      "description": "Operator-facing transport surfaces such as gateway, browser UI, CLI, and interactive flows."
+    }
+  },
+  "directories": {
+    "core": { "layer": "core", "kind": "canonical-root" },
+    "function": { "layer": "function", "kind": "canonical-root" },
+    "expansion": { "layer": "expansion", "kind": "canonical-root" },
+    "gnu-auto": { "layer": "gnu-auto", "kind": "canonical-root" },
+    "gnu-interact": { "layer": "gnu-interact", "kind": "canonical-root" },
+
+    "compat": { "layer": "core", "kind": "support", "target": "core/compat" },
+    "config": { "layer": "core", "kind": "domain", "target": "core/config" },
+    "i18n": { "layer": "core", "kind": "support", "target": "core/i18n" },
+    "infra": { "layer": "core", "kind": "support", "target": "core/infra" },
+    "logging": { "layer": "core", "kind": "support", "target": "core/logging" },
+    "pairing": { "layer": "core", "kind": "domain", "target": "core/pairing" },
+    "routing": { "layer": "core", "kind": "domain", "target": "core/routing" },
+    "secrets": { "layer": "core", "kind": "domain", "target": "core/secrets" },
+    "security": { "layer": "core", "kind": "domain", "target": "core/security" },
+    "sessions": { "layer": "core", "kind": "domain", "target": "core/sessions" },
+    "shared": { "layer": "core", "kind": "support", "target": "core/shared" },
+    "types": { "layer": "core", "kind": "support", "target": "core/types" },
+    "utils": { "layer": "core", "kind": "support", "target": "core/utils" },
+    "test-helpers": { "layer": "core", "kind": "test-support", "target": "core/test-helpers" },
+    "test-utils": { "layer": "core", "kind": "test-support", "target": "core/test-utils" },
+
+    "acp": { "layer": "function", "kind": "domain", "target": "function/acp" },
+    "agents": { "layer": "function", "kind": "domain", "target": "function/agents" },
+    "context-engine": { "layer": "function", "kind": "domain", "target": "function/context-engine" },
+    "link-understanding": { "layer": "function", "kind": "domain", "target": "function/link-understanding" },
+    "markdown": { "layer": "function", "kind": "support", "target": "function/markdown" },
+    "media-understanding": { "layer": "function", "kind": "domain", "target": "function/media-understanding" },
+    "memory": { "layer": "function", "kind": "domain", "target": "function/memory" },
+
+    "channels": { "layer": "expansion", "kind": "legacy-host", "target": "expansion/channels" },
+    "line": { "layer": "expansion", "kind": "legacy-host", "target": "expansion/line" },
+    "plugin-sdk": { "layer": "expansion", "kind": "legacy-host", "target": "expansion/plugin-sdk" },
+    "plugin-sdk-internal": { "layer": "expansion", "kind": "legacy-host", "target": "expansion/plugin-sdk-internal" },
+    "plugins": { "layer": "expansion", "kind": "legacy-host", "target": "expansion/plugins-core" },
+    "providers": { "layer": "expansion", "kind": "legacy-host", "target": "expansion/providers" },
+    "tts": { "layer": "expansion", "kind": "legacy-host", "target": "expansion/tts" },
+    "whatsapp": { "layer": "expansion", "kind": "legacy-host", "target": "expansion/whatsapp" },
+
+    "auto-reply": { "layer": "gnu-auto", "kind": "legacy-host", "target": "gnu-auto/auto-reply" },
+    "cron": { "layer": "gnu-auto", "kind": "legacy-host", "target": "gnu-auto/cron" },
+    "daemon": { "layer": "gnu-auto", "kind": "legacy-host", "target": "gnu-auto/daemon" },
+    "hooks": { "layer": "gnu-auto", "kind": "legacy-host", "target": "gnu-auto/hooks" },
+    "node-host": { "layer": "gnu-auto", "kind": "legacy-host", "target": "gnu-auto/node-host" },
+    "process": { "layer": "gnu-auto", "kind": "legacy-host", "target": "gnu-auto/process" },
+    "scripts": { "layer": "gnu-auto", "kind": "support", "target": "gnu-auto/scripts" },
+    "terminal": { "layer": "gnu-auto", "kind": "legacy-host", "target": "gnu-auto/terminal" },
+
+    "browser": { "layer": "gnu-interact", "kind": "legacy-host", "target": "gnu-interact/browser" },
+    "canvas-host": { "layer": "gnu-interact", "kind": "legacy-host", "target": "gnu-interact/canvas-host" },
+    "cli": { "layer": "gnu-interact", "kind": "legacy-host", "target": "gnu-interact/cli" },
+    "commands": { "layer": "gnu-interact", "kind": "legacy-host", "target": "gnu-interact/commands" },
+    "docs": { "layer": "gnu-interact", "kind": "legacy-host", "target": "gnu-interact/docs" },
+    "gateway": { "layer": "gnu-interact", "kind": "legacy-host", "target": "gnu-interact/gateway" },
+    "interactive": { "layer": "gnu-interact", "kind": "legacy-host", "target": "gnu-interact/interactive" },
+    "media": { "layer": "gnu-interact", "kind": "legacy-host", "target": "gnu-interact/media" },
+    "tui": { "layer": "gnu-interact", "kind": "legacy-host", "target": "gnu-interact/tui" },
+    "wizard": { "layer": "gnu-interact", "kind": "legacy-host", "target": "gnu-interact/wizard" }
+  }
+}

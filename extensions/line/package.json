@@ -1,0 +1,36 @@
+{
+  "name": "@bulge/line",
+  "version": "2026.3.14",
+  "private": true,
+  "description": "OpenClaw LINE channel plugin",
+  "type": "module",
+  "peerDependencies": {
+    "bulge": ">=2026.3.14"
+  },
+  "peerDependenciesMeta": {
+    "bulge": {
+      "optional": true
+    }
+  },
+  "bulge": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts",
+    "channel": {
+      "id": "line",
+      "label": "LINE",
+      "selectionLabel": "LINE (Messaging API)",
+      "docsPath": "/channels/line",
+      "docsLabel": "line",
+      "blurb": "LINE Messaging API bot for Japan/Taiwan/Thailand markets.",
+      "order": 75,
+      "quickstartAllowFrom": true
+    },
+    "install": {
+      "npmSpec": "@bulge/line",
+      "localPath": "extensions/line",
+      "defaultChoice": "npm"
+    }
+  }
+}

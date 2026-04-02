@@ -1,0 +1,38 @@
+{
+  "name": "@bulge/mattermost",
+  "version": "2026.3.14",
+  "description": "OpenClaw Mattermost channel plugin",
+  "type": "module",
+  "dependencies": {
+    "ws": "^8.19.0",
+    "zod": "^4.3.6"
+  },
+  "peerDependencies": {
+    "bulge": ">=2026.3.14"
+  },
+  "peerDependenciesMeta": {
+    "bulge": {
+      "optional": true
+    }
+  },
+  "bulge": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts",
+    "channel": {
+      "id": "mattermost",
+      "label": "Mattermost",
+      "selectionLabel": "Mattermost (plugin)",
+      "docsPath": "/channels/mattermost",
+      "docsLabel": "mattermost",
+      "blurb": "self-hosted Slack-style chat; install the plugin to enable.",
+      "order": 65
+    },
+    "install": {
+      "npmSpec": "@bulge/mattermost",
+      "localPath": "extensions/mattermost",
+      "defaultChoice": "npm"
+    }
+  }
+}

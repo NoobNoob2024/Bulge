@@ -1,0 +1,22 @@
+{
+  "name": "gateway-bind-required",
+  "description": "Gateway tests that require loopback bind capability and should be run explicitly on bind-capable hosts.",
+  "steps": [
+    {
+      "cwd": ".",
+      "files": [
+        "src/gateway/gateway.test.ts",
+        "src/gateway/server.channels.test.ts",
+        "src/gateway/server.hooks.test.ts",
+        "src/gateway/server.canvas-auth.test.ts",
+        "src/gateway/server.config-apply.test.ts",
+        "src/gateway/openai-http.test.ts",
+        "src/gateway/client.watchdog.test.ts",
+        "src/gateway/server.device-pair-approve-authz.test.ts",
+        "src/gateway/server.device-token-rotate-authz.test.ts",
+        "src/gateway/tools-invoke-http.cron-regression.test.ts",
+        "src/gateway/gateway-models.profiles.live.test.ts"
+      ]
+    }
+  ]
+}

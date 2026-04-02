@@ -1,0 +1,64 @@
+import { emptyPluginConfigSchema, type OpenClawPluginApi } from "bulge/plugin-sdk/core";
+import { createProviderApiKeyAuthMethod } from "../../src/gnu-auto/providers/api-key-auth.js";
+import { fetchVercelAiGatewayUsage } from "../../src/infra/provider-usage.fetch.js";
+import { applyVercelAiGatewayConfig, VERCEL_AI_GATEWAY_DEFAULT_MODEL_REF } from "./onboard.js";
+import { buildSingleProviderApiKeyCatalog } from "../../src/function/providers/catalog.js";
+import { buildVercelAiGatewayProvider } from "./provider-catalog.js";
+
+const PROVIDER_ID = "vercel-ai-gateway";
+
+const vercelAiGatewayPlugin = {
+  id: PROVIDER_ID,
+  name: "Vercel AI Gateway Provider",
+  description: "Bundled Vercel AI Gateway provider plugin",
+  configSchema: emptyPluginConfigSchema(),
+  register(api: OpenClawPluginApi) {
+    api.registerProvider({
+      id: PROVIDER_ID,
+      label: "Vercel AI Gateway",
+      docsPath: "/providers/vercel-ai-gateway",
+      envVars: ["AI_GATEWAY_API_KEY"],
+      auth: [
+        createProviderApiKeyAuthMethod({
+          providerId: PROVIDER_ID,
+          methodId: "api-key",
+          label: "Vercel AI Gateway API key",
+          hint: "API key",
+          optionKey: "aiGatewayApiKey",
+          flagName: "--ai-gateway-api-key",
+          envVar: "AI_GATEWAY_API_KEY",
+          promptMessage: "Enter Vercel AI Gateway API key",
+          defaultModel: VERCEL_AI_GATEWAY_DEFAULT_MODEL_REF,
+          expectedProviders: ["vercel-ai-gateway"],
+          applyConfig: (cfg) => applyVercelAiGatewayConfig(cfg),
+          wizard: {
+            choiceId: "ai-gateway-api-key",
+            choiceLabel: "Vercel AI Gateway API key",
+            groupId: "ai-gateway",
+            groupLabel: "Vercel AI Gateway",
+            groupHint: "API key",
+          },
+        }),
+      ],
+      catalog: {
+        order: "simple",
+        run: (ctx) =>
+          buildSingleProviderApiKeyCatalog({
+            ctx,
+            providerId: PROVIDER_ID,
+            buildProvider: buildVercelAiGatewayProvider,
+          }),
+      },
+      resolveUsageAuth: async (ctx) => {
+        const apiKey = ctx.resolveApiKeyFromConfigAndStore({
+          envDirect: [ctx.env.AI_GATEWAY_API_KEY],
+        });
+        return apiKey ? { token: apiKey } : null;
+      },
+      fetchUsageSnapshot: async (ctx) =>
+        await fetchVercelAiGatewayUsage(ctx.token, ctx.timeoutMs, ctx.fetchFn),
+    });
+  },
+};
+
+export default vercelAiGatewayPlugin;

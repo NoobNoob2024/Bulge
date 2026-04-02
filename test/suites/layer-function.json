@@ -1,0 +1,18 @@
+{
+  "name": "layer-function",
+  "description": "Canonical function-layer and function-owned host roots.",
+  "steps": [
+    {
+      "cwd": ".",
+      "files": [
+        "src/function/**/*.test.ts",
+        "src/acp/**/*.test.ts",
+        "src/agents/**/*.test.ts",
+        "src/context-engine/**/*.test.ts",
+        "src/link-understanding/**/*.test.ts",
+        "src/media-understanding/**/*.test.ts",
+        "src/memory/**/*.test.ts"
+      ]
+    }
+  ]
+}

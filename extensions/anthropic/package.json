@@ -1,0 +1,12 @@
+{
+  "name": "@bulge/anthropic-provider",
+  "version": "2026.3.14",
+  "private": true,
+  "description": "OpenClaw Anthropic provider plugin",
+  "type": "module",
+  "bulge": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

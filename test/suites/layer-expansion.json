@@ -1,0 +1,16 @@
+{
+  "name": "layer-expansion",
+  "description": "Expansion-layer resource, channel, provider, and plugin tests.",
+  "steps": [
+    {
+      "cwd": ".",
+      "files": [
+        "src/expansion/**/*.test.ts",
+        "src/plugins/**/*.test.ts",
+        "src/providers/**/*.test.ts",
+        "src/channels/**/*.test.ts",
+        "extensions/**/*.test.ts"
+      ]
+    }
+  ]
+}

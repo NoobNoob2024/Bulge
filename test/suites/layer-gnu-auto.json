@@ -1,0 +1,19 @@
+{
+  "name": "layer-gnu-auto",
+  "description": "GNU(auto)-owned runtimes, daemons, hooks, and unattended workflows.",
+  "steps": [
+    {
+      "cwd": ".",
+      "files": [
+        "src/gnu-auto/**/*.test.ts",
+        "src/auto-reply/**/*.test.ts",
+        "src/cron/**/*.test.ts",
+        "src/daemon/**/*.test.ts",
+        "src/hooks/**/*.test.ts",
+        "src/node-host/**/*.test.ts",
+        "src/process/**/*.test.ts",
+        "src/terminal/**/*.test.ts"
+      ]
+    }
+  ]
+}

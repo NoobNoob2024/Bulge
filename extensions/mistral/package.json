@@ -1,0 +1,12 @@
+{
+  "name": "@bulge/mistral-provider",
+  "version": "2026.3.14",
+  "private": true,
+  "description": "OpenClaw Mistral provider plugin",
+  "type": "module",
+  "bulge": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

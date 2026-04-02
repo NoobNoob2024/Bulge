@@ -1,0 +1,16 @@
+{
+  "name": "@bulge/whatsapp",
+  "version": "2026.3.14",
+  "private": true,
+  "description": "OpenClaw WhatsApp channel plugin",
+  "type": "module",
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.0.0-rc.9"
+  },
+  "bulge": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts"
+  }
+}

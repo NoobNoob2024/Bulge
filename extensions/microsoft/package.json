@@ -1,0 +1,12 @@
+{
+  "name": "@bulge/microsoft",
+  "version": "2026.3.14",
+  "private": true,
+  "description": "OpenClaw Microsoft speech plugin",
+  "type": "module",
+  "bulge": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

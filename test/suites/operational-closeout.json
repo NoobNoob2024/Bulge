@@ -1,0 +1,25 @@
+{
+  "name": "operational-closeout",
+  "description": "Stable release and operational closeout sweep after the migration.",
+  "steps": [
+    {
+      "cwd": ".",
+      "files": [
+        "src/core/security/method-scopes.test.ts",
+        "src/core/security/role-policy.test.ts",
+        "src/cli/program/register.subclis.test.ts",
+        "src/cli/program.smoke.test.ts",
+        "test/release-check.test.ts",
+        "test/repo-layout.test.ts",
+        "test/runtime-postbuild-layout.test.ts"
+      ]
+    },
+    {
+      "cwd": "ui",
+      "files": [
+        "src/ui/navigation.test.ts",
+        "src/ui/app-settings.test.ts"
+      ]
+    }
+  ]
+}

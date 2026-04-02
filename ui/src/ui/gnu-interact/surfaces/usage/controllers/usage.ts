@@ -1,0 +1,214 @@
+import type { GatewayBrowserClient } from "../../../../gateway.ts";
+import type {
+  SessionsUsageResult,
+  CostUsageSummary,
+  SessionUsageTimeSeries,
+  UsageSummary,
+} from "../../../../types.ts";
+import type { SessionLogEntry } from "../usage.ts";
+
+export type UsageState = {
+  client: GatewayBrowserClient | null;
+  connected: boolean;
+  usageLoading: boolean;
+  usageResult: SessionsUsageResult | null;
+  usageCostSummary: CostUsageSummary | null;
+  usageStatusSummary: UsageSummary | null;
+  usageError: string | null;
+  usageStartDate: string;
+  usageEndDate: string;
+  usageSelectedSessions: string[];
+  usageSelectedDays: string[];
+  usageTimeSeries: SessionUsageTimeSeries | null;
+  usageTimeSeriesLoading: boolean;
+  usageTimeSeriesCursorStart: number | null;
+  usageTimeSeriesCursorEnd: number | null;
+  usageSessionLogs: SessionLogEntry[] | null;
+  usageSessionLogsLoading: boolean;
+  usageTimeZone: "local" | "utc";
+  settings?: { gatewayUrl?: string };
+};
+
+type DateInterpretationMode = "utc" | "specific";
+
+type UsageDateInterpretationParams = {
+  mode: DateInterpretationMode;
+  utcOffset?: string;
+};
+
+const formatUtcOffset = (timezoneOffsetMinutes: number): string => {
+  // `Date#getTimezoneOffset()` is minutes to add to local time to reach UTC.
+  // Convert to UTC±H[:MM] where positive means east of UTC.
+  const offsetFromUtcMinutes = -timezoneOffsetMinutes;
+  const sign = offsetFromUtcMinutes >= 0 ? "+" : "-";
+  const absMinutes = Math.abs(offsetFromUtcMinutes);
+  const hours = Math.floor(absMinutes / 60);
+  const minutes = absMinutes % 60;
+  return minutes === 0
+    ? `UTC${sign}${hours}`
+    : `UTC${sign}${hours}:${minutes.toString().padStart(2, "0")}`;
+};
+
+const buildDateInterpretationParams = (
+  timeZone: "local" | "utc",
+  includeDateInterpretation: boolean,
+): UsageDateInterpretationParams | undefined => {
+  if (!includeDateInterpretation) {
+    return undefined;
+  }
+  if (timeZone === "utc") {
+    return { mode: "utc" };
+  }
+  return {
+    mode: "specific",
+    utcOffset: formatUtcOffset(new Date().getTimezoneOffset()),
+  };
+};
+
+function toErrorMessage(err: unknown): string {
+  if (typeof err === "string") {
+    return err;
+  }
+  if (err instanceof Error && typeof err.message === "string" && err.message.trim()) {
+    return err.message;
+  }
+  if (err && typeof err === "object") {
+    try {
+      const serialized = JSON.stringify(err);
+      if (serialized) {
+        return serialized;
+      }
+    } catch {
+      // ignore
+    }
+  }
+  return "request failed";
+}
+
+export async function loadUsage(
+  state: UsageState,
+  overrides?: {
+    startDate?: string;
+    endDate?: string;
+  },
+) {
+  // Capture client for TS18047 work around on it being possibly null
+  const client = state.client;
+  if (!client || !state.connected) {
+    return;
+  }
+  if (state.usageLoading) {
+    return;
+  }
+  state.usageLoading = true;
+  state.usageError = null;
+  try {
+    const startDate = overrides?.startDate ?? state.usageStartDate;
+    const endDate = overrides?.endDate ?? state.usageEndDate;
+    const runUsageRequests = async (includeDateInterpretation: boolean) => {
+      const dateInterpretation = buildDateInterpretationParams(
+        state.usageTimeZone,
+        includeDateInterpretation,
+      );
+      return await Promise.allSettled([
+        client.request("usage.status"),
+        client.request("sessions.usage", {
+          startDate,
+          endDate,
+          ...dateInterpretation,
+          limit: 1000, // Cap at 1000 sessions
+          includeContextWeight: true,
+        }),
+        client.request("usage.cost", {
+          startDate,
+          endDate,
+          ...dateInterpretation,
+        }),
+      ]);
+    };
+
+    const applyUsageResults = (
+      statusRes: PromiseSettledResult<unknown>,
+      sessionsRes: PromiseSettledResult<unknown>,
+      costRes: PromiseSettledResult<unknown>,
+    ) => {
+      if (statusRes.status === "fulfilled" && statusRes.value) {
+        state.usageStatusSummary = statusRes.value as UsageSummary;
+      } else if (statusRes.status === "rejected") {
+        state.usageStatusSummary = null;
+      }
+      if (sessionsRes.status === "fulfilled" && sessionsRes.value) {
+        state.usageResult = sessionsRes.value as SessionsUsageResult;
+      }
+      if (costRes.status === "fulfilled" && costRes.value) {
+        state.usageCostSummary = costRes.value as CostUsageSummary;
+      }
+      if (sessionsRes.status === "rejected") {
+        throw sessionsRes.reason;
+      }
+      if (costRes.status === "rejected") {
+        throw costRes.reason;
+      }
+    };
+
+    const [statusRes, sessionsRes, costRes] = await runUsageRequests(true);
+    applyUsageResults(statusRes, sessionsRes, costRes);
+  } catch (err) {
+    state.usageError = toErrorMessage(err);
+  } finally {
+    state.usageLoading = false;
+  }
+}
+
+export const __test = {
+  formatUtcOffset,
+  buildDateInterpretationParams,
+  toErrorMessage,
+};
+
+export async function loadSessionTimeSeries(state: UsageState, sessionKey: string) {
+  if (!state.client || !state.connected) {
+    return;
+  }
+  if (state.usageTimeSeriesLoading) {
+    return;
+  }
+  state.usageTimeSeriesLoading = true;
+  state.usageTimeSeries = null;
+  try {
+    const res = await state.client.request("sessions.usage.timeseries", { key: sessionKey });
+    if (res) {
+      state.usageTimeSeries = res as SessionUsageTimeSeries;
+    }
+  } catch {
+    // Silently fail - time series is optional
+    state.usageTimeSeries = null;
+  } finally {
+    state.usageTimeSeriesLoading = false;
+  }
+}
+
+export async function loadSessionLogs(state: UsageState, sessionKey: string) {
+  if (!state.client || !state.connected) {
+    return;
+  }
+  if (state.usageSessionLogsLoading) {
+    return;
+  }
+  state.usageSessionLogsLoading = true;
+  state.usageSessionLogs = null;
+  try {
+    const res = await state.client.request("sessions.usage.logs", {
+      key: sessionKey,
+      limit: 1000,
+    });
+    if (res && Array.isArray((res as { logs: SessionLogEntry[] }).logs)) {
+      state.usageSessionLogs = (res as { logs: SessionLogEntry[] }).logs;
+    }
+  } catch {
+    // Silently fail - logs are optional
+    state.usageSessionLogs = null;
+  } finally {
+    state.usageSessionLogsLoading = false;
+  }
+}

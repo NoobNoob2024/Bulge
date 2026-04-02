@@ -1,0 +1,152 @@
+name: Tanther Architecture & Migration Check
+
+on:
+  push:
+    paths:
+      - 'src/core/tanther/**'
+      - 'src/function/tanther/**'
+      - 'src/expansion/tanther/**'
+      - 'src/gnu-*/tanther/**'
+      - 'src/gateway/system-run-approval-authority.ts'
+      - 'src/gateway/exec-approval-manager.ts'
+      - 'src/gateway/node-invoke-system-run-approval*.ts'
+      - 'src/gateway/operator-approvals-client.ts'
+      - 'src/node-host/exec-policy.ts'
+      - 'scripts/architecture-check.ts'
+      - 'scripts/migration-status-check.ts'
+  pull_request:
+    paths:
+      - 'src/core/tanther/**'
+      - 'src/function/tanther/**'
+      - 'src/expansion/tanther/**'
+      - 'src/gnu-*/tanther/**'
+      - 'src/gateway/system-run-approval-authority.ts'
+      - 'src/gateway/exec-approval-manager.ts'
+      - 'src/gateway/node-invoke-system-run-approval*.ts'
+      - 'src/gateway/operator-approvals-client.ts'
+      - 'src/node-host/exec-policy.ts'
+      - 'scripts/architecture-check.ts'
+      - 'scripts/migration-status-check.ts'
+
+jobs:
+  architecture-check:
+    name: Validate Layer Dependencies
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run architecture check
+        run: npx tsx scripts/architecture-check.ts
+
+  migration-status-check:
+    name: Check Migration Status
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run migration status check
+        run: npx tsx scripts/migration-status-check.ts
+
+  no-new-legacy-code:
+    name: Prevent New Code in Legacy Roots
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check for new business logic in legacy files
+        run: |
+          # Legacy files that should only receive bug fixes, not new features
+          LEGACY_FILES=(
+            "src/gateway/system-run-approval-authority.ts"
+            "src/gateway/exec-approval-manager.ts"
+            "src/gateway/node-invoke-system-run-approval.ts"
+            "src/gateway/node-invoke-system-run-approval-errors.ts"
+            "src/gateway/operator-approvals-client.ts"
+            "src/node-host/exec-policy.ts"
+          )
+          
+          VIOLATIONS=0
+          
+          for file in "${LEGACY_FILES[@]}"; do
+            # Check if file was modified
+            MODIFIED=$(git diff --name-only origin/main...HEAD | grep "^$file$" || true)
+            
+            if [ -n "$MODIFIED" ]; then
+              # Get the diff
+              DIFF=$(git diff origin/main...HEAD -- "$file")
+              
+              # Check for indicators of new business logic (not just comments/whitespace)
+              # This is a heuristic - new exports, functions, types indicate new logic
+              if echo "$DIFF" | grep -E "^\+.*export (function|class|interface|type|const)" > /dev/null; then
+                echo "⚠️  WARNING: $file contains new exported symbols"
+                echo "   Legacy files should only receive bug fixes, not new features."
+                echo "   New business logic should go to:"
+                echo "     - src/core/tanther/     (Layer 1: Core)"
+                echo "     - src/function/tanther/ (Layer 2: Function)"
+                echo ""
+                # Not failing the build, just warning
+              fi
+              
+              # Check if LEGACY-ADAPTER marker was removed
+              if echo "$DIFF" | grep -E "^\-.*@status LEGACY-ADAPTER" > /dev/null; then
+                echo "❌ ERROR: LEGACY-ADAPTER marker removed from $file"
+                VIOLATIONS=$((VIOLATIONS + 1))
+              fi
+            fi
+          done
+          
+          if [ $VIOLATIONS -gt 0 ]; then
+            exit 1
+          fi
+          
+          echo "✅ Legacy file modifications look acceptable"
+
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Tanther tests (new boundaries)
+        run: |
+          npm test -- src/core/tanther/*.test.ts
+          npm test -- src/function/tanther/**/*.test.ts
+          npm test -- src/expansion/tanther/**/*.test.ts
+          npm test -- src/gnu-*/tanther/**/*.test.ts

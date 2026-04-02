@@ -1,0 +1,13 @@
+{
+  "name": "@bulge/signal",
+  "version": "2026.3.14",
+  "private": true,
+  "description": "OpenClaw Signal channel plugin",
+  "type": "module",
+  "bulge": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts"
+  }
+}

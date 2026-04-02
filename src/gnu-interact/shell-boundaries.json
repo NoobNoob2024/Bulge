@@ -1,0 +1,49 @@
+{
+  "owner": "bulge-shell",
+  "summary": "OpenClaw shell ownership and its canonical bridge points into Tanther-backed authority.",
+  "shellRoots": [
+    "src/gnu-interact",
+    "src/gateway",
+    "src/browser",
+    "src/cli",
+    "src/commands",
+    "src/tui",
+    "src/interactive",
+    "src/docs",
+    "src/canvas-host",
+    "src/media"
+  ],
+  "shellOwns": [
+    "gateway transport and protocol adapters",
+    "browser/http control surfaces",
+    "cli and interactive operator entrypoints",
+    "surface rendering and user-facing workflow shells"
+  ],
+  "shellDoesNotOwn": [
+    "execution authority truth",
+    "resource/install contract truth",
+    "provider/channel/plugin canonical metadata truth",
+    "automation legitimacy and bounded action policy"
+  ],
+  "authorityBridges": [
+    "src/gateway/system-run-approval-authority.ts",
+    "src/gateway/tanther-exec-authority.ts",
+    "src/core/tanther/tanther-exec-authority.ts",
+    "src/core/tanther/tanther-exec-policy.ts",
+    "src/core/tanther/tanther-bulge-contracts.ts"
+  ],
+  "surfaceContracts": [
+    "src/function/surfaces",
+    "src/function/resources",
+    "src/function/providers"
+  ],
+  "expansionContracts": [
+    "src/expansion/resources",
+    "src/expansion/providers"
+  ],
+  "automationContracts": [
+    "src/gnu-auto/plugins",
+    "src/gnu-auto/providers",
+    "src/gnu-auto/nodes"
+  ]
+}

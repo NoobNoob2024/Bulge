@@ -1,0 +1,24 @@
+{
+  "name": "layer-gnu-interact",
+  "description": "GNU(interact)-owned gateway, browser, CLI, TUI, and UI tests.",
+  "steps": [
+    {
+      "cwd": ".",
+      "files": [
+        "src/gnu-interact/**/*.test.ts",
+        "src/gateway/**/*.test.ts",
+        "src/browser/**/*.test.ts",
+        "src/cli/**/*.test.ts",
+        "src/commands/**/*.test.ts",
+        "src/tui/**/*.test.ts"
+      ]
+    },
+    {
+      "cwd": "ui",
+      "files": [
+        "src/ui/**/*.test.ts",
+        "src/ui/**/*.test.tsx"
+      ]
+    }
+  ]
+}
